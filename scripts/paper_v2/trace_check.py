@@ -24,6 +24,8 @@ def tokens(s): return NUM.findall(norm(s))
 
 def strip_tex(s):
     s = re.sub(r"(?m)^%.*$", "", s); s = s.replace("--", " ")        # comment lines; en-dash ranges
+    s = s.replace("$-$", "-").replace("$\\pm$", " "); s = re.sub(r"\\setlength\{[^}]*\}\{[^}]*\}", "", s)
+    s = re.sub(r"\\addlinespace\[[^\]]*\]", "", s)
     s = s.replace("DeepSense 6G", "DeepSense")                         # dataset name, not a number
     s = re.sub(r"\\begin\{tabular\*?\}\{[^}]*\}", "", s); s = re.sub(r"\\multicolumn\{\d+\}", "", s)
     s = re.sub(r"\\cmidrule\([a-z]*\)\{\d+-\d+\}", "", s); s = re.sub(r"p\{[\d.]+cm\}", "", s)
@@ -34,7 +36,7 @@ def strip_tex(s):
 def main():
     M = json.load(open(os.path.join(OUT, "trace_manifest.json"))); const = set(M["constants"]); cache = {}; fails = []
     def get(src, path):
-        if src not in cache: cache[src] = json.load(open(os.path.join(ROOT, src)))
+        if src not in cache: cache[src] = json.load(open(os.path.join(ROOT, src), encoding="utf8"))
         v = cache[src]
         for p in path: v = v[p]
         return v
@@ -48,6 +50,9 @@ def main():
             if s.startswith("-") and float(s) == 0: s = s[1:]
             n_val += 1
             if s != it["text"]: fails.append(f"value mismatch {it['target']} {it['src']} {it['path']}: {s} != {it['text']}")
+        elif it["kind"] == "claim":
+            x = get(it["src"], it["path"]); n_val += 1
+            if not it["lo"] <= x <= it["hi"]: fails.append(f"claim outside its interval {it['target']} {it['path']}: {x} not in [{it['lo']}, {it['hi']}] for '{it['text']}'")
         elif it["kind"] == "key":
             n_key += 1
             try: get(it["src"], it["path"])

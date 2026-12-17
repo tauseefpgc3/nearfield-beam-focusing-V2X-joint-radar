@@ -1,9 +1,9 @@
 {
- "values_rechecked": 2614,
- "keys_rechecked": 219,
+ "values_rechecked": 4092,
+ "keys_rechecked": 359,
  "files": {
   "canonical_macros_v2.tex": {
-   "numbers": 151,
+   "numbers": 535,
    "untraced": [],
    "protocol_constants": []
   },
@@ -74,7 +74,7 @@
    ]
   },
   "tab_multicar_scene.tex": {
-   "numbers": 67,
+   "numbers": 75,
    "untraced": [],
    "protocol_constants": []
   },
@@ -125,13 +125,77 @@
    "untraced": [],
    "protocol_constants": []
   },
+  "tabr_baselines.tex": {
+   "numbers": 99,
+   "untraced": [],
+   "protocol_constants": [
+    "1"
+   ]
+  },
+  "tabr_cost.tex": {
+   "numbers": 36,
+   "untraced": [],
+   "protocol_constants": [
+    "1",
+    "10",
+    "20"
+   ]
+  },
+  "tabr_main.tex": {
+   "numbers": 109,
+   "untraced": [],
+   "protocol_constants": [
+    "95"
+   ]
+  },
+  "tabr_motion.tex": {
+   "numbers": 263,
+   "untraced": [],
+   "protocol_constants": [
+    "3",
+    "95"
+   ]
+  },
+  "tabr_multicar.tex": {
+   "numbers": 284,
+   "untraced": [],
+   "protocol_constants": [
+    "95"
+   ]
+  },
+  "tabr_realcmp.tex": {
+   "numbers": 209,
+   "untraced": [],
+   "protocol_constants": [
+    "1",
+    "95"
+   ]
+  },
+  "tabr_requirement.tex": {
+   "numbers": 68,
+   "untraced": [],
+   "protocol_constants": []
+  },
+  "tabr_stress.tex": {
+   "numbers": 69,
+   "untraced": [],
+   "protocol_constants": []
+  },
+  "tabr_subsets.tex": {
+   "numbers": 117,
+   "untraced": [],
+   "protocol_constants": [
+    "3",
+    "95"
+   ]
+  },
   "fig_beam_ula.pdf": {
    "numbers": 25,
    "untraced": [],
    "protocol_constants": []
   },
   "fig_focus_value.pdf": {
-   "numbers": 32,
+   "numbers": 29,
    "untraced": [],
    "protocol_constants": []
   },
@@ -166,7 +230,7 @@
    "protocol_constants": []
   },
   "fig_varied_offset.pdf": {
-   "numbers": 27,
+   "numbers": 23,
    "untraced": [],
    "protocol_constants": []
   }

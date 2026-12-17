@@ -1,0 +1,17 @@
+\begin{table*}[!t]\centering\caption{Static users by near-field criterion: mean loss vs.\ the genie beam (dB). Geometric criterion: all 1193 test users are inside $d_F$ at 60 GHz and 1015 at 140 GHz. Gain criterion: genie polar beam at least 3 dB above the genie far-field beam (195 users at 60 GHz, 47 at 140 GHz). Networks: mean$\pm$half-width of the 95\% CI over 20 seeds.}\label{tab:subsets}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llcccccccc@{}}\toprule
+ & & \multicolumn{4}{c}{60 GHz, $M$} & \multicolumn{4}{c}{140 GHz, $M$} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Users & Method & 8 & 16 & 32 & 64 & 8 & 16 & 32 & 64 \\\midrule
+Inside $d_F$ & Radar picker & 17.64 & 12.96 & 7.59 & 3.55 & 18.54 & 13.81 & 8.41 & 3.90 \\
+ & LiDAR geometric & 1.81 & 1.46 & 1.04 & 0.62 & 2.21 & 1.79 & 1.25 & 0.74 \\
+ & LiDAR net & 0.87$\pm$0.06 & 0.61$\pm$0.05 & 0.39$\pm$0.04 & 0.19$\pm$0.03 & 1.07$\pm$0.07 & 0.76$\pm$0.06 & 0.47$\pm$0.05 & 0.21$\pm$0.04 \\
+ & Reference sweep & \multicolumn{4}{c}{0.67} & \multicolumn{4}{c}{0.11} \\\midrule
+$\geq$3 dB gain, standard car & LiDAR geometric & 9.06 & 7.85 & 5.81 & 3.44 & 22.51 & 20.38 & 15.48 & 10.58 \\
+ & LiDAR net & 4.05$\pm$0.27 & 2.78$\pm$0.23 & 1.86$\pm$0.20 & 0.97$\pm$0.15 & 12.92$\pm$0.72 & 9.08$\pm$0.71 & 5.74$\pm$0.64 & 2.41$\pm$0.51 \\
+ & Reference sweep & \multicolumn{4}{c}{4.10 [3.68, 4.53]} & \multicolumn{4}{c}{2.27 [1.55, 3.05]} \\
+\midrule
+$\geq$3 dB gain, varied cars & LiDAR geometric & 16.38 & 12.56 & 8.34 & 4.65 & 25.67 & 22.46 & 15.12 & 7.15 \\
+ & LiDAR net & 11.05$\pm$0.24 & 6.60$\pm$0.23 & 3.04$\pm$0.20 & 1.25$\pm$0.13 & 19.41$\pm$0.59 & 14.71$\pm$0.63 & 9.20$\pm$0.58 & 3.09$\pm$0.35 \\
+ & Reference sweep & \multicolumn{4}{c}{4.10 [3.68, 4.53]} & \multicolumn{4}{c}{2.27 [1.55, 3.05]} \\
+\bottomrule\end{tabular}\end{table*}

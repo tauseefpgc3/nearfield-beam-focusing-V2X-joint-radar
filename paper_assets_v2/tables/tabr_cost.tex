@@ -1,0 +1,13 @@
+\begin{table}[!t]\centering\caption{Cost per frame and time to the selected beam at $M$ = 8. Processing: sensor data to position, laptop GPU (pickers and geometric estimator: CPU), batch 1. Beam time: 8.92 $\mu$s. Latency adds the sensor frame age (LiDAR 10 Hz, radar 20 Hz).}\label{tab:cost}
+\footnotesize\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lccccc@{}}\toprule
+ & Param. & Proc. & Air time & \multicolumn{2}{c}{Latency (ms)} \\
+\cmidrule(lr){5-6}
+Method & (M) & (ms) & (ms) & mean & worst \\\midrule
+Radar picker & -- & 1.1 & 0.07 & 26.2 & 51.2 \\
+Radar net & 1.95 & 3.3 & 0.07 & 28.3 & 53.3 \\
+Radar ensemble (3 nets) & -- & 9.6 & 0.07 & 34.7 & 59.7 \\
+LiDAR geometric & -- & 2.7 & 0.07 & 52.7 & 102.7 \\
+LiDAR net & 1.95 & 3.8 & 0.07 & 53.8 & 103.8 \\
+Fused net & 1.95 & 3.6 & 0.07 & 53.6 & 103.6 \\
+Reference sweep & -- & -- & 2.35 & 2.3 & 2.3 \\
+\bottomrule\end{tabular}\end{table}

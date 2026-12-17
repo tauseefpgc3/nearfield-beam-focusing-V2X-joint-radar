@@ -1,0 +1,400 @@
+{
+ "derived": {
+  "spacing_mm_60": 2.498270483333333,
+  "reactive_m_60": 1.567551182464178,
+  "spacing_mm_140": 1.07068735,
+  "reactive_m_140": 0.6718076496275049,
+  "req_euclid_m_60_8": 0.12730823110533848,
+  "req_euclid_m_60_16": 0.23443449387101542,
+  "req_euclid_m_60_32": 0.37804722727162476,
+  "req_euclid_m_60_64": 0.7698030997073592,
+  "req_euclid_m_140_8": 0.12479391302093533,
+  "req_euclid_m_140_16": 0.2280511659739257,
+  "req_euclid_m_140_32": 0.37345472040681676,
+  "req_euclid_m_140_64": 0.777980157977656,
+  "req_sigma_m_60_8": 0.10910784261790893,
+  "req_sigma_m_60_16": 0.19317593050529527,
+  "req_sigma_m_60_32": 0.31208269545792283,
+  "req_sigma_m_60_64": 0.6391724107383511,
+  "req_sigma_m_140_8": 0.10709039178033401,
+  "req_sigma_m_140_16": 0.18825022847312026,
+  "req_sigma_m_140_32": 0.308255513646513,
+  "req_sigma_m_140_64": 0.6459989958573368,
+  "sweep_ratio_8": 32.875,
+  "sweep_ratio_16": 16.4375,
+  "sweep_ratio_32": 8.21875,
+  "sweep_ratio_64": 4.109375,
+  "codeword_unseen_test_share": 0.3411567476948868,
+  "ensemble_processing_ratio": 2.9431072159598743,
+  "lidar_first_visible_ground_m": 4.289013841019117,
+  "lidar_first_visible_body_top_m": 2.1445069205095586,
+  "lidar_first_visible_roof_m": 1.0722534602547793,
+  "net_minus_sweep_varied_140_64": {
+   "0": 0.14730446731694533,
+   "10": 0.06879103485583418,
+   "20": 0.07670741309836465
+  },
+  "fused_minus_lidar_60_8": 0.06338982666863457,
+  "displacement_at_20mps_meandelay_m": 1.0542037705249319,
+  "channel_oversampling": 2.0,
+  "learned_ds8": 20,
+  "runs_ds8": 20,
+  "learned_ds31": 0,
+  "runs_ds31": 20,
+  "learned_ds36": 20,
+  "runs_ds36": 20,
+  "params_m_lidar_net": 1.948865
+ },
+ "design": {
+  "split_sectors": {
+   "value": 15,
+   "source": "docs/decisions.md",
+   "snippet": "15 azimuth sectors of 8°"
+  },
+  "sector_deg": {
+   "value": 8,
+   "source": "docs/decisions.md",
+   "snippet": "15 azimuth sectors of 8°"
+  },
+  "split_bands": {
+   "value": 4,
+   "source": "docs/decisions.md",
+   "snippet": "× 4 distance bands"
+  },
+  "split_blocks": {
+   "value": 60,
+   "source": "docs/decisions.md",
+   "snippet": "= 60 contiguous blocks"
+  },
+  "guard_m": {
+   "value": 0.5,
+   "source": "docs/decisions.md",
+   "snippet": "users within 0.5 m (horizontal) of any test user are dropped"
+  },
+  "refl_range_max_m": {
+   "value": 25,
+   "source": "docs/decisions.md",
+   "snippet": "horizontal range U[1, 25] m"
+  },
+  "refl_height_min_m": {
+   "value": 0.5,
+   "source": "docs/decisions.md",
+   "snippet": "height U[0.5, 3.0] m"
+  },
+  "refl_height_max_m": {
+   "value": 3.0,
+   "source": "docs/decisions.md",
+   "snippet": "height U[0.5, 3.0] m"
+  },
+  "refl_att_min_db": {
+   "value": 10,
+   "source": "docs/decisions.md",
+   "snippet": "10^(−U[10,20]/20)"
+  },
+  "refl_att_max_db": {
+   "value": 20,
+   "source": "docs/decisions.md",
+   "snippet": "10^(−U[10,20]/20)"
+  },
+  "ring_beta": {
+   "value": 1.2,
+   "source": "docs/decisions.md",
+   "snippet": "β_Δ = 1.2"
+  },
+  "radar_bw_ghz": {
+   "value": 1.5,
+   "source": "docs/decisions.md",
+   "snippet": "bandwidth 1.5 GHz"
+  },
+  "radar_rmax_m": {
+   "value": 25.6,
+   "source": "docs/decisions.md",
+   "snippet": "0–25.6 m"
+  },
+  "radar_height_m": {
+   "value": 1.2,
+   "source": "docs/decisions.md",
+   "snippet": "(0, **+0.50 m**, **1.20 m**)"
+  },
+  "radar_lateral_m": {
+   "value": 0.5,
+   "source": "docs/decisions.md",
+   "snippet": "(0, **+0.50 m**, **1.20 m**)"
+  },
+  "radar_angle_max_deg": {
+   "value": 75,
+   "source": "docs/decisions.md",
+   "snippet": "−75° … +75°"
+  },
+  "radar_angle_step_deg": {
+   "value": 1.5,
+   "source": "docs/decisions.md",
+   "snippet": "step 1.5°"
+  },
+  "clutter_static": {
+   "value": 6,
+   "source": "docs/decisions.md",
+   "snippet": "6 of the 12 clutter reflectors are static"
+  },
+  "clutter_amp": {
+   "value": 0.25,
+   "source": "docs/decisions.md",
+   "snippet": "amplitude 0.25·U[0.3, 1.0]"
+  },
+  "radar_tx": {
+   "value": 3,
+   "source": "docs/decisions.md",
+   "snippet": "3TX×4RX"
+  },
+  "radar_rx": {
+   "value": 4,
+   "source": "docs/decisions.md",
+   "snippet": "3TX×4RX"
+  },
+  "lidar_hz": {
+   "value": 10,
+   "source": "docs/decisions.md",
+   "snippet": "1800 azimuths per revolution, 10 Hz"
+  },
+  "lidar_bg": {
+   "value": 600,
+   "source": "docs/decisions.md",
+   "snippet": "600 clutter points uniform"
+  },
+  "cabin_len_m": {
+   "value": 2.4,
+   "source": "docs/decisions.md",
+   "snippet": "cabin 2.4 m × 1.6 m"
+  },
+  "cabin_w_m": {
+   "value": 1.6,
+   "source": "docs/decisions.md",
+   "snippet": "cabin 2.4 m × 1.6 m"
+  },
+  "body_top_m": {
+   "value": 1.0,
+   "source": "docs/decisions.md",
+   "snippet": "z 0 – 1.0 m"
+  },
+  "roof_m": {
+   "value": 1.5,
+   "source": "docs/decisions.md",
+   "snippet": "z 1.0 – 1.5 m"
+  },
+  "cabin_rear_m": {
+   "value": 0.4,
+   "source": "docs/decisions.md",
+   "snippet": "centred 0.4 m behind the body centre"
+  },
+  "var_len_min": {
+   "value": 3.8,
+   "source": "docs/decisions.md",
+   "snippet": "length L ~ U(3.8, 5.0) m"
+  },
+  "var_len_max": {
+   "value": 5.0,
+   "source": "docs/decisions.md",
+   "snippet": "length L ~ U(3.8, 5.0) m"
+  },
+  "var_w_min": {
+   "value": 1.65,
+   "source": "docs/decisions.md",
+   "snippet": "width W ~ U(1.65, 1.95) m"
+  },
+  "var_w_max": {
+   "value": 1.95,
+   "source": "docs/decisions.md",
+   "snippet": "width W ~ U(1.65, 1.95) m"
+  },
+  "var_h_min": {
+   "value": 1.35,
+   "source": "docs/decisions.md",
+   "snippet": "roof height H ~ U(1.35, 1.50) m"
+  },
+  "var_h_max": {
+   "value": 1.5,
+   "source": "docs/decisions.md",
+   "snippet": "roof height H ~ U(1.35, 1.50) m"
+  },
+  "var_ant_min": {
+   "value": 0.2,
+   "source": "docs/decisions.md",
+   "snippet": "ξ_a ~ U(−0.34 L, −0.20 L)"
+  },
+  "var_ant_max": {
+   "value": 0.34,
+   "source": "docs/decisions.md",
+   "snippet": "ξ_a ~ U(−0.34 L, −0.20 L)"
+  },
+  "target_sigma_m": {
+   "value": 0.2,
+   "source": "docs/decisions.md",
+   "snippet": "Gaussian target (sigma = 0.2 m)"
+  },
+  "decode_cells": {
+   "value": 5,
+   "source": "docs/decisions.md",
+   "snippet": "5 × 5 cells around the arg-max"
+  },
+  "unet_levels": {
+   "value": 4,
+   "source": "docs/decisions.md",
+   "snippet": "4 levels, widths 32/64/128/256"
+  },
+  "unet_w": {
+   "value": [
+    32,
+    64,
+    128,
+    256
+   ],
+   "source": "docs/decisions.md",
+   "snippet": "4 levels, widths 32/64/128/256"
+  },
+  "geo_cell_m": {
+   "value": 0.2,
+   "source": "docs/decisions.md",
+   "snippet": "0.2 m occupancy grid"
+  },
+  "geo_zmin": {
+   "value": 0.15,
+   "source": "docs/decisions.md",
+   "snippet": "z ∈ [0.15, 1.7] m"
+  },
+  "geo_zmax": {
+   "value": 1.7,
+   "source": "docs/decisions.md",
+   "snippet": "z ∈ [0.15, 1.7] m"
+  },
+  "geo_diag_m": {
+   "value": 6,
+   "source": "docs/decisions.md",
+   "snippet": "diagonal ≤ 6 m"
+  },
+  "geo_minpts": {
+   "value": 20,
+   "source": "docs/decisions.md",
+   "snippet": "≥ 20 points"
+  },
+  "bootstrap_n": {
+   "value": 10000,
+   "source": "docs/decisions.md",
+   "snippet": "10,000 resamples"
+  },
+  "scs_khz": {
+   "value": 120,
+   "source": "docs/decisions.md",
+   "snippet": "120 kHz SCS = 8.92 µs"
+  },
+  "frame_gap_s": {
+   "value": 0.1,
+   "source": "docs/decisions.md",
+   "snippet": "An earlier frame at t0 − 0.1 s"
+  },
+  "lanes": {
+   "value": 4,
+   "source": "docs/decisions.md",
+   "snippet": "4 lanes, 2 per direction"
+  },
+  "ko_max": {
+   "value": 5,
+   "source": "docs/decisions.md",
+   "snippet": "Loss by number of other vehicles (0–5)"
+  },
+  "link_m": {
+   "value": 0.8,
+   "source": "docs/decisions.md",
+   "snippet": "at 0.8 m linking distance"
+  },
+  "clu_minpts": {
+   "value": 10,
+   "source": "docs/decisions.md",
+   "snippet": "at least 10 points"
+  },
+  "gate_add_m": {
+   "value": 0.5,
+   "source": "docs/decisions.md",
+   "snippet": "within 3σ + 0.5 m"
+  },
+  "park_p": {
+   "value": 0.15,
+   "source": "docs/decisions.md",
+   "snippet": "parked with probability 0.15"
+  },
+  "dv_mps": {
+   "value": 3,
+   "source": "docs/decisions.md",
+   "snippet": "v + U[−3, 3]"
+  },
+  "sc_visible_pts": {
+   "value": 3,
+   "source": "docs/decisions.md",
+   "snippet": "3 non-ground points within 2 m"
+  },
+  "visible_radius_m": {
+   "value": 2,
+   "source": "docs/decisions.md",
+   "snippet": "3 non-ground points within 2 m"
+  },
+  "ens_members": {
+   "value": 3,
+   "source": "docs/decisions.md",
+   "snippet": "Six disjoint triples of radar seeds"
+  },
+  "ens_count": {
+   "value": 6,
+   "source": "docs/decisions.md",
+   "snippet": "Six disjoint triples of radar seeds"
+  },
+  "a3_lag": {
+   "value": 1,
+   "source": "docs/decisions.md",
+   "snippet": "best lag within ±1"
+  },
+  "a3_sd": {
+   "value": 10,
+   "source": "docs/decisions.md",
+   "snippet": "circular SD < 10°"
+  },
+  "learn_frac": {
+   "value": 0.95,
+   "source": "docs/decisions.md",
+   "snippet": "< 0.95 × prior"
+  },
+  "ds_beams": {
+   "value": 64,
+   "source": "docs/decisions.md",
+   "snippet": "64-beam codebook"
+  },
+  "mix_van": {
+   "value": 20,
+   "source": "docs/decisions.md",
+   "snippet": "car 70%, van / SUV 20%, truck / bus 10%"
+  },
+  "mix_truck": {
+   "value": 10,
+   "source": "docs/decisions.md",
+   "snippet": "car 70%, van / SUV 20%, truck / bus 10%"
+  },
+  "lane_m": {
+   "value": 3.5,
+   "source": "docs/decisions.md",
+   "snippet": "| Lane width | 3.5 m |"
+  },
+  "cls_seeds": {
+   "value": 5,
+   "source": "docs/decisions.md",
+   "snippet": "Then seeds 11–55 (5 seeds)"
+  },
+  "mix_car": {
+   "value": 70,
+   "source": "docs/decisions.md",
+   "snippet": "car 70%, van / SUV 20%, truck / bus 10%"
+  },
+  "s36_pairs": {
+   "value": 256,
+   "source": "docs/decisions.md",
+   "snippet": "over 256 pairs"
+  }
+ }
+}

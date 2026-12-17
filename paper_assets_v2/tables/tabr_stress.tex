@@ -1,0 +1,31 @@
+\begin{table}[!t]\centering\caption{Stress tests on frozen models, 60 GHz, standard car, all test users: mean loss vs.\ the genie beam (dB) and median position error.}\label{tab:stress}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llccc@{}}\toprule
+Setting & Method & $M$=8 & $M$=64 & Error (m) \\\midrule
+LiDAR, 32 channels & LiDAR geometric & 1.86 & 0.56 & 0.07 \\
+ & LiDAR net & 0.86 & 0.16 & 0.05 \\
+ & Fused net & 0.90 & 0.16 & 0.04 \\
+\addlinespace[1.5pt]
+LiDAR, 16 channels & LiDAR geometric & 2.89 & 0.52 & 0.08 \\
+ & LiDAR net & 2.33 & 0.32 & 0.08 \\
+ & Fused net & 2.37 & 0.22 & 0.07 \\
+\addlinespace[1.5pt]
+LiDAR, 30\% dropout & LiDAR geometric & 1.77 & 0.54 & 0.06 \\
+ & LiDAR net & 0.82 & 0.18 & 0.03 \\
+ & Fused net & 0.87 & 0.21 & 0.03 \\
+\addlinespace[1.5pt]
+LiDAR, 5 cm noise & LiDAR geometric & 1.93 & 0.74 & 0.11 \\
+ & LiDAR net & 0.92 & 0.21 & 0.03 \\
+ & Fused net & 0.98 & 0.26 & 0.03 \\
+\addlinespace[1.5pt]
+Radar, 10 dB SNR & Radar picker & 31.61 & 17.20 & 11.06 \\
+ & Radar net & 31.76 & 17.14 & 9.18 \\
+ & Fused net & 0.92 & 0.23 & 0.03 \\
+\addlinespace[1.5pt]
+Radar, 0 dB SNR & Radar picker & 31.79 & 17.39 & 11.08 \\
+ & Radar net & 32.16 & 17.80 & 9.43 \\
+ & Fused net & 0.92 & 0.22 & 0.03 \\
+\addlinespace[1.5pt]
+No radar input & Fused net & 1.23 & 0.33 & 0.06 \\
+\addlinespace[1.5pt]
+No LiDAR input & Fused net & 29.99 & 15.71 & 20.80 \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,16 @@
+\begin{table*}[!t]\centering\caption{Static test users, standard car: mean loss vs.\ the genie beam (dB), all 1193 test users. Networks: mean$\pm$half-width of the 95\% CI over 20 seeds. Sweep: per-user bootstrap 95\% CI. Difference: LiDAR net minus LiDAR geometric, with paired per-user bootstrap 95\% CI.}\label{tab:main}
+\footnotesize\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & \multicolumn{4}{c}{60 GHz, $M$} & \multicolumn{4}{c}{140 GHz, $M$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & 8 & 16 & 32 & 64 & 8 & 16 & 32 & 64 \\\midrule
+Radar picker & 17.64 & 12.96 & 7.59 & 3.55 & 17.68 & 12.96 & 7.54 & 3.48 \\
+Radar net & 19.86$\pm$0.30 & 15.36$\pm$0.32 & 9.56$\pm$0.25 & 4.08$\pm$0.16 & 19.91$\pm$0.30 & 15.38$\pm$0.31 & 9.52$\pm$0.25 & 4.00$\pm$0.16 \\
+LiDAR geometric & 1.81 & 1.46 & 1.04 & 0.62 & 1.88 & 1.52 & 1.07 & 0.63 \\
+LiDAR net & 0.87$\pm$0.06 & 0.61$\pm$0.05 & 0.39$\pm$0.04 & 0.19$\pm$0.03 & 0.92$\pm$0.06 & 0.65$\pm$0.05 & 0.40$\pm$0.04 & 0.18$\pm$0.03 \\
+Fused net & 0.93$\pm$0.05 & 0.67$\pm$0.04 & 0.43$\pm$0.04 & 0.23$\pm$0.03 & 0.98$\pm$0.05 & 0.72$\pm$0.04 & 0.45$\pm$0.04 & 0.22$\pm$0.03 \\
+\midrule
+Reference sweep & \multicolumn{4}{c}{0.67 [0.56, 0.79]} & \multicolumn{4}{c}{0.09 [0.05, 0.13]} \\
+\midrule
+Difference & $-$0.95 & $-$0.85 & $-$0.66 & $-$0.43 & $-$0.96 & $-$0.87 & $-$0.66 & $-$0.45 \\
+ & [$-$1.31, $-$0.60] & [$-$1.21, $-$0.52] & [$-$0.97, $-$0.36] & [$-$0.68, $-$0.22] & [$-$1.33, $-$0.60] & [$-$1.24, $-$0.53] & [$-$0.98, $-$0.37] & [$-$0.69, $-$0.22] \\
+\bottomrule\end{tabular}\end{table*}

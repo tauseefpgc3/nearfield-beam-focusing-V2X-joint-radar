@@ -1,0 +1,65 @@
+{
+ "n_train": 3005,
+ "n_val": 793,
+ "n_test": 1193,
+ "guard_dropped_train": 1009,
+ "min_test_to_train_m": 0.500003892952626,
+ "60": {
+  "angle_test_only": [],
+  "n_test_users_with_test_only_angle": 0,
+  "ring_test_only": [],
+  "n_angle_test": 181,
+  "n_angle_train": 222,
+  "rings_test": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "rings_train": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "frac_adv_ge3_test": 0.16345347862531434,
+  "n_adv_ge3_test": 195,
+  "genie_dft_mean_test": 1.376572581995753,
+  "n_test_d_ge_1p6": 1163
+ },
+ "140": {
+  "angle_test_only": [],
+  "n_test_users_with_test_only_angle": 0,
+  "ring_test_only": [],
+  "n_angle_test": 181,
+  "n_angle_train": 222,
+  "rings_test": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rings_train": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "frac_adv_ge3_test": 0.039396479463537304,
+  "n_adv_ge3_test": 47,
+  "genie_dft_mean_test": 0.40719045759051414,
+  "n_test_d_ge_1p6": 1163
+ }
+}

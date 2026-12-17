@@ -1,0 +1,22 @@
+{
+ "file": "main_rev.tex",
+ "macros_used": 302,
+ "tables_checked": 14,
+ "condition_labels": {
+  "carriers": 2,
+  "carrier": 42,
+  "3 dB criterion": 8,
+  "1 dB requirement": 6,
+  "confidence level or percentile": 7,
+  "tested speeds": 19,
+  "distance bins of the figure": 5,
+  "2 m subset": 4,
+  "name": 15,
+  "reported threshold of a p-value": 1,
+  "empty road": 1,
+  "seven finite rings": 1,
+  "": 0
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

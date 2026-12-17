@@ -7,11 +7,13 @@ Inputs : results/phase3b/{results_b,cost}.json, results/phase3c/{c1,c2,setup_par
 Outputs: paper_assets_v2/canonical_macros_v2.tex, paper_assets_v2/tables/*.tex, paper_assets_v2/figures/*.pdf,
          paper_assets_v2/trace_manifest.json (every number written, with its JSON source; checked by trace_check.py)
 """
-import json, os, re
+import json, os, re, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rev_assets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "paper_assets_v2"); FIG = os.path.join(OUT, "figures"); TAB = os.path.join(OUT, "tables")
@@ -22,7 +24,9 @@ J = dict(b="results/phase3b/results_b.json", cost="results/phase3b/cost.json", c
          a4="results/verify4/a4.json", a6="results/verify4/a6.json", a6b="results/verify4/a6b_realdata_ci.json",
          d="results/phase3d/results_d.json", b4="results/phase3d/b4_timing.json",
          m3e="results/phase3e/motion.json", e3="results/phase3e/e3_visible.json",
-         m3e2="results/phase3e/motion_v2.json", p4a="results/phase4/a_results.json", p4b="results/phase4/b_results.json")
+         m3e2="results/phase3e/motion_v2.json", p4a="results/phase4/a_results.json", p4b="results/phase4/b_results.json",
+         a3s31="results/verify4/a3_ds31.json", a3s36="results/verify4/a3_ds36.json", a3s32="results/verify4/a3_ds32.json", a3s33="results/verify4/a3_ds33.json", a3s34="results/verify4/a3_ds34.json",
+         der="results/paper_v2/derived.json", gap="results/phase2/checks_gap.json", b6="results/phase3d/b6_diagnostic.json")
 # protocol constants (D-032/D-033 definitions, not results); the trace check reports them separately
 CONST = {"95", "1", "3", "2", "10", "20", "0"}
 FR, MS = (60, 140), (8, 16, 32, 64)
@@ -47,7 +51,7 @@ class Reg:
     def has(self, k): return os.path.exists(os.path.join(ROOT, J[k]))
 
     def get(self, k, path):
-        if k not in self.cache: self.cache[k] = json.load(open(os.path.join(ROOT, J[k])))
+        if k not in self.cache: self.cache[k] = json.load(open(os.path.join(ROOT, J[k]), encoding="utf8"))
         v = self.cache[k]
         for p in path: v = v[p]
         return v
@@ -62,6 +66,11 @@ class Reg:
 
     def key(self, target, k, path, text):
         self.get(k, path); self.items.append(dict(kind="key", target=target, src=J[k], path=list(path), text=text)); return text
+
+    def claim(self, target, k, path, text, lo, hi):
+        """Rounded or interval wording approved by the authors; trace_check verifies lo <= banked value <= hi."""
+        x = self.get(k, path); assert lo <= x <= hi, (text, x)
+        self.items.append(dict(kind="claim", target=target, src=J[k], path=list(path), text=text, lo=lo, hi=hi)); return text
 
     def ticks(self, target, fig):
         fig.canvas.draw()
@@ -132,6 +141,10 @@ def macros():
                 for b, bn in (("most_common", "MostCommon"), ("one_nn", "OneNN"), ("geometric", "Geo")):
                     if b in R.get("c2", [s, "baselines"]): add(f"Real{bn}Top{W[K]}Pct{sc}", R.v(t, "c2", [s, "baselines", b, f"top{K}_acc"], "{:.1f}", scale=100))
     else: R.skipped.append("C2 macros (c2.json missing)")
+    L.append("% Phase 5 (main_rev.tex), from scripts/paper_v2/rev_assets.py")
+    for name, text in rev_assets.macro_list(R): add(name, text)
+    names = [re.match(r"\\newcommand\{\\(\w+)\}", x).group(1) for x in L if x.startswith("\\newcommand")]
+    assert len(names) == len(set(names)), sorted({n for n in names if names.count(n) > 1})
     open(os.path.join(OUT, "canonical_macros_v2.tex"), "w").write("\n".join(L) + "\n")
 
 
@@ -151,7 +164,7 @@ def tab_setup():
             ("LiDAR", f"{g(['lidar','channels'])} channels, {g(['lidar','elevation_min_deg'])} to {g(['lidar','elevation_max_deg'])}$^\\circ$, {g(['lidar','azimuth_step_deg'])}$^\\circ$ azimuth, "
                       f"range noise {g(['lidar','range_noise_m'],'{:.2f}')} m, dropout {g(['lidar','dropout'],'{:.0%}').replace('%','\\%')}, height {g(['lidar','sensor_height_m'])} m"),
             ("BEV grid", f"{g(['lidar','bev_cell_m'])} m cells, {g(['lidar','bev_cells_x'])} $\\times$ {g(['lidar','bev_cells_y'])}"),
-            ("Vehicle", f"{g(['lidar','body_length_m'])} $\\times$ {g(['lidar','body_width_m'])} m body, antenna {g(['lidar','antenna_offset_m'])} m behind centre"),
+            ("Vehicle", f"{g(['lidar','body_length_m'])} $\\times$ {g(['lidar','body_width_m'])} m body, antenna {g(['lidar','antenna_offset_m'])} m behind center"),
             ("Radar", f"{g(['radar','carrier_ghz'])} GHz, {g(['radar','virtual_elements'])} virtual elements, {g(['radar','samples'])} samples $\\times$ {g(['radar','chirps'])} chirps, "
                       f"{g(['radar','vehicle_scatterers'])} vehicle + {g(['radar','clutter'])} clutter reflectors"),
             ("Training", f"{R.key(t,'setup',['training','optimizer'],'AdamW')}, lr {g(['training','lr'])}, weight decay {g(['training','weight_decay'])}, "
@@ -341,6 +354,9 @@ def tab_multicar_scene():
     body += "Sweep & " + " & ".join(R.v(t, "p4b", ["sweep263", f"60|10|K_o={k}", "mean"]) for k in range(6)) + " \\\\\\midrule\n"
     occ = [c for c in ("visible", "partly_occluded", "fully_occluded") if f"60|10|{c}" in R.get("p4b", ["sweep263"])]
     body += "Occlusion & " + " & ".join(c.replace("_", " ") + " (" + R.v(t, "p4b", ["subset_sizes", c], "{:.0f}") + ")" for c in occ) + " & \\multicolumn{" + str(6 - len(occ)) + "}{c}{} \\\\\n"
+    for sg in ("1", "3"):
+        body += ("Association success (\\%), $\\sigma$=" + R.key(t, "p4b", ["association", sg], sg) + " m & " + " & ".join(R.v(t, "p4b", ["association", sg, "by_occlusion", c], "{:.1f}", scale=100) for c in occ)
+                 + " & \\multicolumn{" + str(6 - len(occ)) + "}{c}{} \\\\\n")
     for m, nm in B_MODELS:
         body += nm + " & " + " & ".join(R.v(t, "p4b", ["tables", f"{m}|3|60|32|10|{c}", "mean"]) for c in occ) + " & \\multicolumn{" + str(6 - len(occ)) + "}{c}{} \\\\\n"
     body += "\\bottomrule\\end{tabular}\\end{table*}\n"; wtab(t, body)
@@ -450,7 +466,7 @@ def fig_loss_vs_beams():
 def fig_required_accuracy():
     name = "fig_required_accuracy.pdf"; E = R.get("e23", []); sig = ["sigma0.02", "sigma0.05", "sigma0.1", "sigma0.2", "sigma0.5", "sigma1"]
     xerr = np.array([R.get("a4", ["e2_euclidean", s, "euclid_median_m"]) for s in sig])   # D-034 A4: Euclidean
-    fig, ax = plt.subplots(figsize=(3.5, 2.5))
+    fig, ax = plt.subplots(figsize=(3.3, 2.3))
     for f, ls in ((60, "-"), (140, "--")):
         req = []
         for M in MS:
@@ -465,7 +481,7 @@ def fig_required_accuracy():
         ax.axhline(a, color=STY[m][0], lw=1.2, label=f"Achieved: {STY[m][2]}")
     ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(MS, [str(M) for M in MS]); ax.minorticks_off()
     ax.set_yticks([1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"]); ax.set_xlabel("Beams swept, $M$"); ax.set_ylabel("Median position error (cm)")
-    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0)); save(fig, name)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, handlelength=1.6, columnspacing=0.9); save(fig, name)
 
 
 def fig_position_cdf():
@@ -476,8 +492,8 @@ def fig_position_cdf():
         for m, v in D[ts].items():
             c, mk, nm = STY[m]; ax.plot(np.maximum(v, 1e-3) * 100, q, color=c, label=nm, ls="-" if m != "varied_trained_net" else "--")
         ax.set_xscale("log"); ax.set_xlim(0.3, 1000); ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"]); ax.minorticks_off()
-        ax.set_xlabel("Horizontal position error (cm)"); ax.set_title(title); ax.legend(loc="upper left")
-    axs[0].set_ylabel("CDF"); save(fig, name)
+        ax.set_xlabel("Horizontal position error (cm)"); ax.set_title(title)
+    axs[0].set_ylabel("CDF"); legend_top(fig, axs[0], 6); save(fig, name)
 
 
 def fig_varied_offset():
@@ -490,15 +506,15 @@ def fig_varied_offset():
         if "lo" in cs[0]: ax.fill_between(MS, [x["lo"] for x in cs], [x["hi"] for x in cs], color=c, alpha=0.18, lw=0)
     ax.plot(MS, [R.get("c1", ["tables", f"standard|single_vehicle_net|60|{M}|all", "mean"]) for M in MS], color=STY["lidar_net"][0], ls=":", label="LiDAR net, identical vehicles")
     ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(MS, [str(M) for M in MS]); ax.minorticks_off(); ax.set_yticks([0.1, 0.3, 1, 3, 10], ["0.1", "0.3", "1", "3", "10"])
-    ax.set_xlabel("Beams swept, $M$"); ax.set_ylabel("Loss vs. genie (dB)"); ax.set_title("(a) Varied vehicles, " + R.key(name, "c1", ["subset_sizes", "60"], "60") + " GHz"); ax.legend(loc="upper right")
+    ax.set_xlabel("Beams swept, $M$"); ax.set_ylabel("Loss vs. genie (dB)"); ax.set_title("(a) Varied vehicles, " + R.key(name, "c1", ["subset_sizes", "60"], "60") + " GHz", y=1.28); ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.6, columnspacing=0.8, fontsize=6.6)
     ax = axs[1]; O = R.get("b", ["antenna_offset_error"]); ds = sorted(O, key=float)
     for m in ("lidar_geometric", "lidar_net"):
         c, mk, nm = STY[m]
         for M, ls in ((8, "-"), (16, "--")):
             xs = [float(d) for d in ds] + [0.0]; ys = [O[d][m][f"60|{M}"]["mean"] for d in ds] + [R.get("b", ["tables", f"{m}|60|{M}|all", "mean"])]
             o = np.argsort(xs); ax.plot(np.array(xs)[o], np.array(ys)[o], color=c, marker=mk, ls=ls, label=f"{nm}, $M$={R.key(name, 'b', ['tables', f'{m}|60|{M}|all'], str(M))}")
-    ax.set_xlabel("Antenna-offset error $\\delta$ (m)"); ax.set_ylabel("Loss vs. genie (dB)"); ax.set_title("(b) Antenna-offset error, " + R.key(name, "b", ["d_F_m", "60"], "60") + " GHz")
-    ax.set_xticks([-0.5, -0.2, 0, 0.2, 0.5], ["-0.5", "-0.2", "0", "0.2", "0.5"]); ax.legend(loc="upper center"); fig.tight_layout(); save(fig, name)
+    ax.set_xlabel("Antenna-offset error $\\delta$ (m)"); ax.set_ylabel("Loss vs. genie (dB)"); ax.set_title("(b) Antenna-offset error, " + R.key(name, "b", ["d_F_m", "60"], "60") + " GHz", y=1.28)
+    ax.set_xticks([-0.5, -0.2, 0, 0.2, 0.5], ["-0.5", "-0.2", "0", "0.2", "0.5"]); ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.6, columnspacing=0.8, fontsize=6.6); fig.tight_layout(); save(fig, name)
 
 
 def fig_stress():
@@ -520,7 +536,7 @@ def fig_stress():
 
 
 def fig_focus_value():
-    name = "fig_focus_value.pdf"; FF = R.get("b", ["far_field_only"]); fig, axs = plt.subplots(2, 2, figsize=(7.0, 4.0), sharex=True)
+    name = "fig_focus_value.pdf"; FF = R.get("b", ["far_field_only"]); fig, axs = plt.subplots(2, 2, figsize=(7.0, 3.5), sharex=True)
     for r, (sub, st) in enumerate((("all", "all users"), ("adv_ge3", "users with adv $\\geq$ " + R.key(name, "b", ["subset_sizes", "60", "adv_ge3"], "3") + " dB"))):
         for cidx, f in enumerate(FR):
             ax = axs[r, cidx]
@@ -696,13 +712,14 @@ def fig_motion():
         ax.set_yscale("log"); ax.minorticks_off(); ax.set_yticks([0.1, 0.3, 1, 3, 10, 30], ["0.1", "0.3", "1", "3", "10", "30"])
         xt = [v for v in V if v != 2]; ax.set_xticks(xt, [str(int(v)) for v in xt]); ax.set_xlabel("Vehicle speed, $v$ (m/s)")
         ax.set_title(R.key(name, "m3e", ["tables", f"test|lidar_net|stale|{f}|8|0|all"], str(f)) + " GHz, $M$=" + R.key(name, "m3e", ["tables", f"test|lidar_net|stale|{f}|8|0|all"], "8"))
-    axs[0].set_ylabel("Loss vs. genie (dB)"); legend_top(fig, axs[0], 5); save(fig, name)
+    axs[0].set_ylabel("Loss vs. genie (dB)"); legend_top(fig, axs[0], 3); save(fig, name)
 
 
 def main():
     for d in (FIG, TAB): os.makedirs(d, exist_ok=True)
     macros(); tab_setup(); tab_main(); tab_varied(); tab_stress(); tab_cost(); tab_realdata(); tab_realdata_cmp()
     tab_baselines(); tab_fixed_shape(); tab_acq_time(); tab_motion(); tab_motion_poserr(); tab_realdata_visible(); tab_headline(); tab_realdata_cv_cmp(); tab_multicar(); tab_multicar_scene()
+    rev_assets.build(R, wtab, headline_min_m)
     fig_loss_vs_beams(); fig_required_accuracy(); fig_position_cdf(); fig_varied_offset(); fig_stress(); fig_focus_value(); fig_nearfield(); fig_motion()
     json.dump(dict(constants=sorted(CONST), items=R.items, skipped=R.skipped), open(os.path.join(OUT, "trace_manifest.json"), "w"), indent=1)
     print("items", len(R.items), "skipped", R.skipped)

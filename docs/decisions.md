@@ -2163,3 +2163,24 @@ Files: results/phase4/b_results.json; assets tab_multicar and tab_multicar_scene
 
 **Assets.** Trace check PASS (2,614 values, 219 keys, no skipped assets). The new and changed
 tables compile without errors or overfull boxes.
+
+## Phase 5 — manuscript rewrite (2026-12-18)
+
+No experiment and no training. Added to the asset pipeline for main_rev.tex:
+- `scripts/paper_v2/derive.py` → `results/paper_v2/derived.json`: quantities computed from banked
+  results (element spacing, reactive limit, localization requirement at 1 dB, ratios, differences)
+  and design constants, each tied to the exact text of this log that fixes it.
+- `scripts/paper_v2/rev_assets.py`: macros and page-sized tables (`tabr_*`).
+- `scripts/paper_v2/trace_main.py`: fails if the manuscript text contains a numeric literal that is
+  not a condition label or a definition.
+- `trace_check.py`: new entry kind "claim" (rounded wording must contain the banked value).
+- Figures: legends moved out of the data area. No value changed.
+
+Step 1 readings (motion-compensated LiDAR net, varied test set):
+- 60 GHz, adv ≥ 3 dB, M = 32 / 64 vs the 263-beam sweep: 3.14 / 1.31 vs 4.10 [3.68, 4.53] dB at rest;
+  3.95 / 1.66 vs 4.16 [3.76, 4.55] at 10 m/s; 5.13 / 2.18 vs 3.97 [3.59, 4.35] at 20 m/s. M = 32
+  exceeds the CI at 20 m/s, so contribution 3 keeps "at rest".
+- 140 GHz, all users, M = 64: 0.15 / 0.07 / 0.08 dB above the sweep at 0 / 10 / 20 m/s.
+
+Radar accuracy in the paper is the horizontal Euclidean median (D-034 A4): 1.5 m for the picker and
+1.8 m for the network. "0.8 m" is the sideways component of the picker's error.
